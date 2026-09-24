@@ -50,7 +50,6 @@ public final class Card {
         if (hidden) {
             return "**********";
         }
-        return value + " of " + suit;
+        return value + " de " + suit;
     }
 }
-

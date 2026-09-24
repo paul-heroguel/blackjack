@@ -44,22 +44,42 @@ public class BlackjackGame {
 
         house.addCard(deck.draw());
         house.addCard(deck.draw());
+        house.getHand().get(1).turn();
+
+        displayHand(house);
 
         for (Player player : players) {
-            while (player.wantsCard() && !player.isBust()) {
+            displayHand(player);
+
+            while (!player.isBust() && player.wantsCard()) {
                 player.addCard(deck.draw());
+                displayHand(player);
             }
         }
 
+        house.getHand().get(1).turn();
+        displayHand(house);
+
         while (house.wantsCard()) {
             house.addCard(deck.draw());
+            displayHand(house);
         }
-        
+
         displayResults();
     }
-    
+
+    private void displayHand(Player player) {
+        System.out.println(player.getName() + " : " + player.getHand()
+                + " -> " + player.getHandValue() + " points");
+    }
+
     private void displayResults() {
+        System.out.println();
+
         for (Player player : players) {
+            System.out.println(player.getName() + " : " + player.getHandValue()
+                    + " points, " + house.getName() + " : " + house.getHandValue() + " points");
+
             if (player.isBust()) {
                 System.out.println(player.getName() + " a perdu.");
             } else if (house.isBust()) {
@@ -73,6 +93,4 @@ public class BlackjackGame {
             }
         }
     }
-    
-    
 }

@@ -3,7 +3,7 @@ package fr.univartois.butinfo.qdev.blackjack;
 public class House extends Player {
 
     public House() {
-        super("House");
+        super("Croupier");
     }
 
     @Override

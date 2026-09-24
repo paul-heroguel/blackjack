@@ -29,9 +29,17 @@ public abstract class Player {
 
     public int getHandValue() {
         int total = 0;
+        int aces = 0;
 
         for (Card card : hand) {
             total += card.getNumericValue();
+            if (card.getNumericValue() == 1) {
+                aces++;
+            }
+        }
+
+        if (aces > 0 && total + 10 <= 21) {
+            total += 10;
         }
 
         return total;
